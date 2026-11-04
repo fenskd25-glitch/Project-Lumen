@@ -1,0 +1,10 @@
+{
+  "name": "project-lumen",
+  "version": "0.1.0-review",
+  "private": true,
+  "type": "module",
+  "description": "Source components for an event-driven desktop companion",
+  "repository": {"type": "git", "url": "https://github.com/fenskd25-glitch/Project-Lumen.git"},
+  "engines": {"node": ">=24"},
+  "scripts": {"test": "node --test tests/contracts.test.mjs", "audit": "node tools/release-audit.mjs", "pack:review": "pwsh -NoProfile -File tools/package.ps1"}
+}

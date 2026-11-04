@@ -1,0 +1,17 @@
+{
+  "syntax": {
+    "checked": 121,
+    "failed": 0
+  },
+  "staticRelativeDependencies": {
+    "sourceFiles": 119,
+    "unresolved": 0
+  },
+  "syntheticTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "publicHostAcceptance": "not-performed",
+  "modelRequests": 0,
+  "rawRuntimeEvidenceIncluded": false
+}

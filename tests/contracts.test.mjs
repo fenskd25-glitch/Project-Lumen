@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {interruptionDecision} from '../src/core/attention/policy.js';
+import {TRANSITIONS,relativeFile} from '../src/core/workflow/schema.js';
+import {pathProblems,textProblems} from '../tools/release-audit.mjs';
+const policy=JSON.parse(fs.readFileSync(new URL('../privacy/pack-policy.json',import.meta.url),'utf8'));
+test('active work defers a non-user interruption',()=>{const value=interruptionDecision({priority:'normal'},{attentionState:'available',evidence:{aiBusy:true}},0);assert.equal(value.decision,'defer');});
+test('terminal workflow states do not resume implicitly',()=>{assert.deepEqual(TRANSITIONS.completed,[]);assert.throws(()=>relativeFile('../outside.txt'));assert.equal(relativeFile('notes/result.md'),'notes/result.md');});
+test('packaging rejects environment and key material by default',()=>{for(const file of ['.env','.env.production','.env.example','id_ed25519','keys/client.pem','cloud/service-account.json'])assert(pathProblems(file,policy).length);});
+test('external reserved-name policy detects formatting variants',()=>{assert(textProblems('Reserved_Label',{reservedNames:['ReservedLabel']}).includes('reserved-name'));assert.deepEqual(textProblems('neutral code',{reservedNames:['ReservedLabel']}),[]);});
+test('public web addresses are not workstation paths',()=>{assert.deepEqual(textProblems('https://example.invalid/project',{reservedNames:['ReservedLabel']}),[]);});

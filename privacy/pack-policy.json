@@ -1,0 +1,10 @@
+{
+  "defaultDecision": "EXCLUDE",
+  "requiredDecision": "PASS",
+  "requireExternalNamePolicy": true,
+  "allowedTextExtensions": [".js", ".mjs", ".cjs", ".json", ".md", ".txt", ".patch", ".ps1"],
+  "allowedExtensionlessFiles": ["LICENSE", ".gitignore", ".gitattributes"],
+  "blockedDirectories": [".git", ".ssh", ".aws", ".azure", "gcloud", "private", "node_modules", "sessions", "logs", "runtime-data"],
+  "blockedExtensions": [".pem", ".key", ".pfx", ".p12", ".jks", ".keystore", ".cer", ".crt", ".der", ".sqlite", ".sqlite3", ".db", ".zip", ".7z", ".tgz", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".psd", ".moc3", ".mp3", ".wav", ".bak", ".old", ".backup"],
+  "environmentExampleDefault": "EXCLUDE"
+}
