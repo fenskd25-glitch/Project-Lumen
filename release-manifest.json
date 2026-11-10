@@ -711,7 +711,167 @@
     {
       "path": "tools/release-audit.mjs",
       "decision": "PASS",
-      "sha256": "4e549a481f97f05149812466bb9c02f972ed8a1d562ed702f89ea558950e7e6c"
+      "sha256": "25e41e43396dc213fc888bd147a4e18b77b06de1bbacc4482ac41b4132dd8af3"
+    },
+    {
+      "path": "src/desktop/renderer/conversation/state.js",
+      "decision": "PASS",
+      "sha256": "29ad8566ecd288003b56fe621642be149584ef969e621f84318b4e8d946783e4"
+    },
+    {
+      "path": "src/desktop/renderer/presentation/emotion-state.js",
+      "decision": "PASS",
+      "sha256": "3ebb4509918dd609c8bd9341362b79d11c10fbfdf120ade41720a296ac7a9e44"
+    },
+    {
+      "path": "src/core/conversation/astrbot-interruption.js",
+      "decision": "PASS",
+      "sha256": "dd6c6d0b6cc5e988df80c4df6552974022ba22dcde9f04aa7e80a31bfa8409c0"
+    },
+    {
+      "path": "src/core/memory/consolidation/importance-scoring.js",
+      "decision": "PASS",
+      "sha256": "9334c4322e9238db7965edb6d722ef2b5e7394aac43fa522e2a739cdd5c2bc54"
+    },
+    {
+      "path": "src/core/memory/retrieval/relevance-scoring.js",
+      "decision": "PASS",
+      "sha256": "bc5acfe52cc8bf1eae295508be85d489c60495b2d5d314af066618046460d5e6"
+    },
+    {
+      "path": "src/core/resources/ownership/ownership-contract.js",
+      "decision": "PASS",
+      "sha256": "6e15a08e8ced6096ba35a983ea48adbb5caa4c392c999fcc4da2a21bf1e8134d"
+    },
+    {
+      "path": "src/core/resources/ownership/ownership-coordinator.js",
+      "decision": "PASS",
+      "sha256": "10553c19e1bb9662dcd35907487922197c8ea4834ca4b765a0d19f306ff2902a"
+    },
+    {
+      "path": "src/core/resources/ownership/ownership-store.js",
+      "decision": "PASS",
+      "sha256": "431d8ad27f7fa610702811da3a73b385f28a7131edbcfc71fd5ad34dd4c2c2df"
+    },
+    {
+      "path": "src/core/resources/ownership/windows-job-process.js",
+      "decision": "PASS",
+      "sha256": "2e12a2fcfe11a748516f1d144c08a5d5b3ef79ebc50e03c5c4c3df7b343b52ce"
+    },
+    {
+      "path": "src/desktop/windows/environment-state.cjs",
+      "decision": "PASS",
+      "sha256": "e592c69f9e6fee1c6ff5aaf0e8eff1d8dc7306b0f9dea8b1658eb87fee6ecd4b"
+    },
+    {
+      "path": "src/desktop/windows/music-import.cjs",
+      "decision": "PASS",
+      "sha256": "9941e2d5e80f5177bbf5b1a8060899ac3e4843ac57d9d61138c86f5011b84ace"
+    },
+    {
+      "path": "src/desktop/windows/prepared-audio.cjs",
+      "decision": "PASS",
+      "sha256": "0f965bac53516ab4e4c1e147c971030df74359559492474bde62f1cc91095d9c"
+    },
+    {
+      "path": "src/desktop/g06/conversation-state.mjs",
+      "decision": "PASS",
+      "sha256": "86a306fe80384e81e4885bae3120dc86e429e71961578cef7c7d86bbb1696fed"
+    },
+    {
+      "path": "src/desktop/audio/local-music-files.mjs",
+      "decision": "PASS",
+      "sha256": "274734eebf2b6d1cebb9062a2f610b04639ae93ba1ccfc56c204083c50a8b411"
+    },
+    {
+      "path": "src/desktop/audio/music-host-routes.mjs",
+      "decision": "PASS",
+      "sha256": "43559ab094ca02f79d091d3ba617685ee77a85812d09cd1473948fd431aadf20"
+    },
+    {
+      "path": "src/desktop/audio/music-import.mjs",
+      "decision": "PASS",
+      "sha256": "3b3bede062a8406e640be5df27c59151d0df738490dfdfd45819ab2e2c3c2df7"
+    },
+    {
+      "path": "src/desktop/audio/music-lyrics.mjs",
+      "decision": "PASS",
+      "sha256": "7d441693dd1010579bb1626ed7c415f02f3c167d81d6e73228577be1ac3472d6"
+    },
+    {
+      "path": "src/desktop/audio/music-result-notifier.mjs",
+      "decision": "PASS",
+      "sha256": "08cd8bea7f4c2b24d397d7158dc94c4e1280faa8ba44948d451b3b3534bbc1ad"
+    },
+    {
+      "path": "src/desktop/audio/playback-broker.mjs",
+      "decision": "PASS",
+      "sha256": "b37e5f482d33b516e8ed8bd70f8ef090fbe7001cd61ea7f4eea1cdfa5acf0443"
+    },
+    {
+      "path": "src/desktop/audio/playback-host-routes.mjs",
+      "decision": "PASS",
+      "sha256": "7c28780ef4fd927d7cf3c4786d2b4f93385bc9350e3a92f5e06d5eac6bae541d"
+    },
+    {
+      "path": "src/desktop/audio/record-commit.mjs",
+      "decision": "PASS",
+      "sha256": "416c2605acbfaea0a799b41cda860ef20a393b9438311e865638f09440245d10"
+    },
+    {
+      "path": "src/desktop/audio/shared-broker.js",
+      "decision": "PASS",
+      "sha256": "1904020fbef8c0820eb6ebfbaf23b60bf0c223b4036905ff37ab30fae38337a5"
+    },
+    {
+      "path": "src/desktop/audio/workflow/audio.mjs",
+      "decision": "PASS",
+      "sha256": "bf1c1823e06c5ec579176d11e3ef316f80692080c461d50abc684947d6fdb9ca"
+    },
+    {
+      "path": "src/desktop/audio/workflow/ffmpeg-mixer.mjs",
+      "decision": "PASS",
+      "sha256": "deabe34e3602443eaf5d6aa498d930890160efb2dd77390f14bda7075f7637e7"
+    },
+    {
+      "path": "src/desktop/audio/workflow/intent.mjs",
+      "decision": "PASS",
+      "sha256": "698ac4a548ff7c59598805ab1f33f22e4ae27371e7d35d2aa6313a374bae8985"
+    },
+    {
+      "path": "src/desktop/audio/workflow/materialize.mjs",
+      "decision": "PASS",
+      "sha256": "91502c462e12c8d219a2fc2b3f6b199d2227a8fb31fd488ca24482df03ced327"
+    },
+    {
+      "path": "src/desktop/audio/workflow/orchestrator.mjs",
+      "decision": "PASS",
+      "sha256": "0d05adbe054c15968433e73878714cd7573296f1cf0ff39ad89bcdf020048627"
+    },
+    {
+      "path": "src/desktop/audio/workflow/segment.mjs",
+      "decision": "PASS",
+      "sha256": "b0accdb126458fc58082da943a4ace3e2a509a91ad3fa6eccaf57ee0e495a311"
+    },
+    {
+      "path": "src/desktop/audio/workflow/sources.mjs",
+      "decision": "PASS",
+      "sha256": "8d559aec6d3846588d08046746dd6baae223187a513d051723b6c6a9fd5eadaa"
+    },
+    {
+      "path": "src/lifecycle/host.js",
+      "decision": "PASS",
+      "sha256": "cded49c92e798de2da0570bfb6b014c8ae0747cb90f3d05ff0230c4b4168f10c"
+    },
+    {
+      "path": "src/desktop/ollama-visual.js",
+      "decision": "PASS",
+      "sha256": "03409379da40a8278d900fdbd359e36415518d1c9be9621b518d718dca823c15"
+    },
+    {
+      "path": "src/desktop/routes/trusted-memory.js",
+      "decision": "PASS",
+      "sha256": "0e735315c3dd9490092e5b96f733789c906635deabc1db9fe73a911ae4c392d9"
     }
   ]
 }
