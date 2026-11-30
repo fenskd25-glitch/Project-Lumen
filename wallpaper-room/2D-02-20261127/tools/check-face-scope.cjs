@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const sha=text=>crypto.createHash('sha256').update(text).digest('hex');
+const files=['index.html','server.cjs','launch.cjs','speech-lipsync.js','natural-blink.js'];
+const untouched=Object.fromEntries(files.map(file=>[file,sha(read(file))===sha(read('run/before-face-C/'+file))]));
+const clickLines=text=>text.split(/\r?\n/).filter(line=>line.includes('.onclick=')||line.includes('.onpointermove='));
+const clickHandlersUnchanged=JSON.stringify(clickLines(read('scene.js')))===JSON.stringify(clickLines(read('run/before-face-C/scene.js')));
+const alpha=text=>text.slice(text.indexOf('  const hitCanvas='),text.indexOf("  model.internalModel.on('beforeModelUpdate'"));
+const alphaUnchanged=alpha(read('actor-live2d.js'))===alpha(read('run/before-face-C/actor-live2d.js'));
+assert(Object.values(untouched).every(Boolean));assert(clickHandlersUnchanged);assert(alphaUnchanged);
+const result={at:new Date().toISOString(),untouched,clickHandlersUnchanged,alphaUnchanged,nativeRecordingDisabled:!read('actor-live2d.js').includes('58135/review.js')};
+assert(result.nativeRecordingDisabled);
+fs.writeFileSync(path.join(root,'evidence/C-范围保留检查.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

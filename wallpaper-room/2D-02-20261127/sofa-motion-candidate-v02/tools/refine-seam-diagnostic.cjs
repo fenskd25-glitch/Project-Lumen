@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+let a=fs.readFileSync('actor.js','utf8').replace('reviewCore:core,','reviewModel:model,reviewCore:core,');fs.writeFileSync('actor.js',a);
+let r=fs.readFileSync('review.js','utf8');
+r=r.replace('c.update=nativeUpdate;api.resume();',`c.update=nativeUpdate;
+ const renderer=api.reviewModel.internalModel.renderer;
+ renderer.setClippingMaskBufferSize(1024);await wait(400);await shot('seam-mask1024');
+ const contexts=renderer._clippingManager.getClippingContextListForDraw(),p=c.getDrawableIndex('ArtMeshImage_5'),saved=contexts[p];
+ contexts[p]=null;await wait(250);await shot('seam-patch-unclipped');contexts[p]=saved;
+ api.resume();`);
+fs.writeFileSync('review.js',r);

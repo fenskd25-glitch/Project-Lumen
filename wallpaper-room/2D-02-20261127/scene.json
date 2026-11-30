@@ -1,0 +1,8 @@
+{
+  "canvas": [1672, 941],
+  "background": "assets/room-backplate.png",
+  "actor": {"left": 650, "top": 173, "height": 510, "reading": "assets/hehe-reading.png", "attentive": "assets/hehe-attentive.png"},
+  "table": {"left": 724, "top": 420, "width": 470, "image": "assets/table-front.png"},
+  "book": {"imageBounds": [688, 338, 283, 139], "outline": [[111, 0], [270, 5], [264, 47], [283, 51], [283, 92], [227, 139], [2, 135], [0, 90], [20, 84], [20, 47]]},
+  "stage": "Live2D 沙发阅读；人物与茶几书本共用气泡和原 Host 主会话"
+}

@@ -1,0 +1,38 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "GuQingHe-Sofa-Arm-v04.moc3",
+    "Textures": [
+      "GuQingHe-Sofa-Arm-v04.2048/texture_00.png"
+    ],
+    "DisplayInfo": "GuQingHe-Sofa-Arm-v04.cdi3.json",
+    "Motions": {
+      "ArmGesture": [
+        {
+          "File": "P1ArmGesture.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.18
+        }
+      ],
+      "Greeting": [
+        {
+          "File": "SofaGreeting-v02.motion3.json",
+          "FadeInTime": 0.18,
+          "FadeOutTime": 0.22
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": []
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": []
+    }
+  ]
+}

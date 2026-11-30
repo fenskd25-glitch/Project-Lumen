@@ -1,0 +1,37 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Generated_artwork.moc3",
+		"Textures": [
+			"Generated_artwork.2048/texture_00.png"
+		],
+		"DisplayInfo": "Generated_artwork.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "微笑",
+				"File": "Generated_artwork.smile.exp3.json"
+			},
+			{
+				"Name": "悲伤",
+				"File": "Generated_artwork.sad.exp3.json"
+			},
+			{
+				"Name": "生气",
+				"File": "Generated_artwork.angry.exp3.json"
+			},
+			{
+				"Name": "惊讶",
+				"File": "Generated_artwork.surprised.exp3.json"
+			}
+		]
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

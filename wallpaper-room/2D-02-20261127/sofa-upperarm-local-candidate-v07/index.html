@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>禾禾 P1 上臂局部控制 v07</title><style>body{margin:0;background:#302b37;color:#eee;font:16px sans-serif}canvas{display:block;width:min(75vw,70vh);height:auto;margin:auto}nav{position:fixed;left:16px;top:16px;display:grid;gap:10px}button{padding:10px;border:0;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#cba9c3}p{font-size:13px;max-width:180px;line-height:1.6}</style></head><body><nav><button data-pose="A">A 自然阅读</button><button data-pose="B">B 旧张掌（未通过）</button><button data-pose="C">C 回收阅读</button><p>静态姿态观察页。A 与 C 为同一回收终态；不播放新动画，不连接对话、天气或音乐。</p></nav>
+<script src="vendor/pixi.min.js"></script><script src="vendor/live2dcubismcore.min.js"></script><script src="vendor/cubism4.min.js"></script>
+<script>
+(async()=>{
+  window.poseReady=false;window.poseErrors=[];
+  addEventListener('error',e=>poseErrors.push(e.message));
+  const app=window.poseApp=new PIXI.Application({width:1086,height:1448,backgroundColor:0x302b37,backgroundAlpha:1,antialias:true,resolution:1,preserveDrawingBuffer:true,autoStart:false});
+  document.body.append(app.view);
+  const model=window.poseModel=await PIXI.live2d.Live2DModel.from(new URLSearchParams(location.search).has('cuff') ? 'work-cuff-volume/runtime/GuQingHe-Sofa-v07-cuff-final.model3.json' : new URLSearchParams(location.search).has('handfix') ? 'work-hand-fix/runtime/GuQingHe-Sofa-UpperArm-v07-handfix.model3.json' : new URLSearchParams(location.search).has('reference') ? 'reference-runtime/GuQingHe-Sofa-Arm-v05.model3.json' : 'model/runtime/GuQingHe-Sofa-UpperArm-v07-handfix.model3.json',{autoInteract:false,autoUpdate:false});
+  model.scale.set(1);model.position.set(0,0);app.stage.addChild(model);
+  const internal=model.internalModel,core=internal.coreModel;
+  internal.motionManager.stopAllMotions();internal.eyeBlink=undefined;internal.physics=undefined;
+  internal.updateFocus=()=>{};internal.updateNaturalMovements=()=>{};
+  let fixed={};internal.on('beforeModelUpdate',()=>{for(const[id,value]of Object.entries(fixed))core.setParameterValueById(id,value);});
+  window.renderPose=values=>{
+    fixed=values;internal.update(0,0);app.renderer.render(app.stage);
+    return {view:{width:model.width,height:model.height,scale:model.scale.x,position:{x:model.x,y:model.y},canvasInfo:core._model.canvasinfo},png:app.view.toDataURL('image/png'),parameters:Object.fromEntries(core._parameterIds.map(id=>[id,core.getParameterValueById(id)])),drawables:Array.from(core._model.drawables.ids).map((id,i)=>({id,opacity:core._model.drawables.opacities[i],vertices:Array.from(internal.getDrawableVertices(i))}))};
+  };
+  const poses=await fetch('poses.json').then(r=>r.json());
+  window.selectPose=name=>{renderPose(poses.poses[name]);document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===name)));return name;};
+  document.querySelectorAll('button').forEach(b=>b.onclick=()=>selectPose(b.dataset.pose));
+  selectPose(new URLSearchParams(location.search).get('pose') || 'A');window.poseReady=true;
+})().catch(error=>{window.poseError=String(error.stack||error);console.error(error);});
+</script></body></html>

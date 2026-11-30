@@ -1,0 +1,10 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "GuQingHe-Sofa-UpperArm-v07.moc3",
+		"Textures": [
+			"GuQingHe-Sofa-UpperArm-v07.4096/texture_00.png"
+		],
+		"DisplayInfo": "GuQingHe-Sofa-UpperArm-v07.cdi3.json"
+	}
+}

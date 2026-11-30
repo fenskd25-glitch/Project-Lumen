@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-28",
+  "baseline": "sofa-arm-natural-candidate-v05/model/GuQingHe-Sofa-Arm-v05.psd2live",
+  "camera": {
+    "canvas": [
+      1086,
+      1448
+    ],
+    "unchanged": true
+  },
+  "note": "A 与 C 为相同阅读终态；C 表示回收完成，不刻意制造残余偏移。本轮没有新动画。左右沿用项目自由侧/持书侧命名。",
+  "poses": {
+    "A": {
+      "ParamSofaFingerOpen": 0,
+      "ParamGreetingWrist": 0,
+      "ParamGreetingArm": 0,
+      "ParamSofaArmReveal": 0,
+      "ParamGreetingHead": 0,
+      "ParamGreetingBody": 0,
+      "ParamGaze": 0,
+      "ParamBrowForm": 0,
+      "ParamMouthForm": 0,
+      "ParamMouthOpenY": 0,
+      "ParamEyeLOpen": 1,
+      "ParamEyeROpen": 1,
+      "ParamAngleZ": 0,
+      "ParamHairR": 0,
+      "ParamHairL": 0,
+      "ParamBreath": 0,
+      "ParamSofaShoulder": 0,
+      "ParamSofaUpperArm": 0,
+      "ParamSofaArmDepth": 0
+    },
+    "B": {
+      "ParamSofaFingerOpen": 0.68,
+      "ParamGreetingWrist": 0.12,
+      "ParamGreetingArm": 0.42,
+      "ParamSofaArmReveal": 1,
+      "ParamGreetingHead": 0,
+      "ParamGreetingBody": 0,
+      "ParamGaze": 0,
+      "ParamBrowForm": 0,
+      "ParamMouthForm": 0,
+      "ParamMouthOpenY": 0,
+      "ParamEyeLOpen": 1,
+      "ParamEyeROpen": 1,
+      "ParamAngleZ": 0,
+      "ParamHairR": 0,
+      "ParamHairL": 0,
+      "ParamBreath": 0,
+      "ParamSofaShoulder": 0.4,
+      "ParamSofaUpperArm": 0.38,
+      "ParamSofaArmDepth": 0.22
+    },
+    "C": {
+      "ParamSofaFingerOpen": 0,
+      "ParamGreetingWrist": 0,
+      "ParamGreetingArm": 0,
+      "ParamSofaArmReveal": 0,
+      "ParamGreetingHead": 0,
+      "ParamGreetingBody": 0,
+      "ParamGaze": 0,
+      "ParamBrowForm": 0,
+      "ParamMouthForm": 0,
+      "ParamMouthOpenY": 0,
+      "ParamEyeLOpen": 1,
+      "ParamEyeROpen": 1,
+      "ParamAngleZ": 0,
+      "ParamHairR": 0,
+      "ParamHairL": 0,
+      "ParamBreath": 0,
+      "ParamSofaShoulder": 0,
+      "ParamSofaUpperArm": 0,
+      "ParamSofaArmDepth": 0
+    }
+  }
+}

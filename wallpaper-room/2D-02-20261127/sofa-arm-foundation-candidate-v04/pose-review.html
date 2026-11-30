@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>腕袖修复定向对照</title><style>body{margin:0;background:#302b35;color:white;font:16px 'Microsoft YaHei'}header{padding:12px}canvas{display:none}main{display:grid;grid-template-columns:repeat(4,24vw)}img{width:24vw}</style><header id="status">正在检查同一动作的腕袖连接</header><main id="pictures"></main>
+<script src="/vendor/pixi.min.js"></script><script src="/vendor/live2dcubismcore.min.js"></script><script src="/vendor/cubism4.min.js"></script><script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),errors=[];addEventListener('error',e=>errors.push(e.message));
+function value(curve,t){const a=curve.Segments;if(t<=a[0])return a[1];let p=2,x0=a[0],y0=a[1];const cubic=(a,b,c,d,u)=>{let v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d;};while(p<a.length){let kind=a[p++];if(kind===1){let x1=a[p++],y1=a[p++],x2=a[p++],y2=a[p++],x3=a[p++],y3=a[p++];if(t<=x3){let lo=0,hi=1;for(let j=0;j<30;j++){let u=(lo+hi)/2;if(cubic(x0,x1,x2,x3,u)<t)lo=u;else hi=u;}return cubic(y0,y1,y2,y3,(lo+hi)/2);}x0=x3;y0=y3;}else{let x=a[p++],y=a[p++];if(t<=x)return kind===0?y0+(y-y0)*(t-x0)/(x-x0):kind===2?y0:y;x0=x;y0=y;}}return y0;}
+async function start(){
+ const greeting=new URLSearchParams(location.search).has('greeting'),prefix=greeting?'wrist-greeting-':'wrist-';
+ const motion=await fetch(greeting?'/model/SofaGreeting-v02.motion3.json':'/model/P1ArmGesture.motion3.json').then(r=>r.json()),times=greeting?{raise_mid:1.8,hold:3.1,return_mid:4.7,return_late:5.2}:{raise_mid:1.0,hold:1.8,return_mid:2.9,return_late:3.35};
+ const poses=Object.fromEntries(Object.entries(times).map(([k,t])=>[k,Object.fromEntries(motion.Curves.filter(c=>c.Target==='Parameter').map(c=>[c.Id,value(c,t)]))]));
+ PIXI.live2d.Live2DModel.registerTicker(PIXI.Ticker);const app=new PIXI.Application({width:1086,height:1448,resolution:1,backgroundAlpha:0,antialias:true,preserveDrawingBuffer:true});app.ticker.stop();document.body.append(app.view);let values={},observations={};
+ for(const [label,url] of [['before','/model/WristBefore.model3.json'],['after','/model/GuQingHe-Sofa-Arm-v04.model3.json']]){
+  const model=await PIXI.live2d.Live2DModel.from(url,{autoInteract:false,autoUpdate:false});model.scale.set(1448/model.height);model.position.set((1086-model.width)/2,0);app.stage.addChild(model);
+  const c=model.internalModel.coreModel;model.internalModel.eyeBlink=undefined;model.internalModel.motionManager.stopAllMotions();model.internalModel.on('beforeModelUpdate',()=>{c._model.parameters.ids.forEach((id,i)=>c.setParameterValueById(id,values[id]??c._model.parameters.defaultValues[i]));});
+  for(const [name,p] of Object.entries(poses)){
+   values=p;for(let j=0;j<2;j++){model.update(33);app.renderer.render(app.stage);}await wait(40);
+   const url=app.view.toDataURL('image/png');await fetch('/_review/'+prefix+label+'-'+name+'.png',{method:'POST',body:await fetch(url).then(r=>r.blob())});let img=new Image();img.src=url;document.getElementById('pictures').append(img);
+   (observations[name]??={})[label]={parameters:p,drawables:c._model.drawables.ids.map((id,i)=>({id,vertices:Array.from(c.getDrawableVertices(i)),triangles:Array.from(c._model.drawables.indices[i])}))};
+  }
+  app.stage.removeChild(model);model.destroy();
+ }
+ await fetch('/_review/'+prefix+'focused-geometry.json',{method:'POST',body:JSON.stringify({kind:'wrist-only-before-after-native',times,poses,observations,errors})});window.reviewDone=true;document.getElementById('status').textContent='已渲染原生 MOC3：抬起、停留、回收中段与回收后段';
+}start().catch(e=>{window.reviewError=e.stack;document.getElementById('status').textContent=e.message;});
+</script></html>

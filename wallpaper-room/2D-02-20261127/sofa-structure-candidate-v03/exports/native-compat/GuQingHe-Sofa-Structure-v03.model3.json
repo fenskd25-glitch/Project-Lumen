@@ -1,0 +1,10 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "GuQingHe-Sofa-Structure-v03.moc3",
+		"Textures": [
+			"GuQingHe-Sofa-Structure-v03.4096/texture_00.png"
+		],
+		"DisplayInfo": "GuQingHe-Sofa-Structure-v03.cdi3.json"
+	}
+}

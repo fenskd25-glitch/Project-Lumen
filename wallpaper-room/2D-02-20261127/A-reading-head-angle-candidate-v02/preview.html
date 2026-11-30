@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>禾禾 · 颈轴转头 v02 审阅</title>
+<style>body{margin:0;background:#26232b;color:#e8dce8;font:17px "Microsoft YaHei",sans-serif}header{padding:18px 30px}main{display:flex;justify-content:center;gap:18px}section{width:830px}h2{font-size:19px;margin:8px 0}canvas{display:block;width:100%;height:auto}footer{padding:18px 30px;display:flex;align-items:center;gap:18px}input{width:400px}button{padding:7px 15px}small{color:#c5b5c7}</style>
+<header>同一画布、同一倍率 · ParamAngleX <span id="value">0</span> · 实际 MOC3 参数驱动</header>
+<main><div><div style="display:flex;gap:18px"><section><h2>v01 · 原头部 X 形态</h2></section><section><h2>v02 · 颈部、头壳与发根联动</h2></section></div><div id="models"></div></div></main>
+<footer><button id="play">播放转头对照</button><input id="angle" type="range" min="-30" max="30" value="0" step=".1"><small>仅审阅头部 X 轴；未连接正式壁纸与人物交互。</small></footer>
+<script src="../vendor/pixi.min.js"></script><script src="../vendor/live2dcubismcore.min.js"></script><script src="../vendor/cubism4.min.js"></script>
+<script>
+(async()=>{
+const models=[];
+const app=new PIXI.Application({width:1680,height:700,backgroundColor:0x332e3c,antialias:true,resolution:1,preserveDrawingBuffer:true,autoStart:false});
+document.getElementById('models').append(app.view);
+for(const [panel,version] of [[0,'v01'],[1,'v02']]){
+ const m=await PIXI.live2d.Live2DModel.from('../A-reading-head-angle-candidate-'+version+'/model/runtime-final/A-_-v4.model3.json',{autoInteract:false,autoUpdate:false});
+ const pixelScale=1671/m.width*2;m.scale.set(pixelScale);m.position.set(-650*2,-175*2);
+ const container=new PIXI.Container();container.x=panel*840;app.stage.addChild(container);container.addChild(m);
+ const mask=new PIXI.Graphics().beginFill(0xffffff).drawRect(0,0,830,700).endFill();container.addChild(mask);m.mask=mask;
+ const internal=m.internalModel;internal.motionManager.stopAllMotions();internal.eyeBlink=undefined;internal.physics=undefined;internal.updateFocus=()=>{};internal.updateNaturalMovements=()=>{};
+ let value=0;internal.on('beforeModelUpdate',()=>internal.coreModel.setParameterValueById('ParamAngleX',value));
+ models.push({m,set:v=>{value=v;internal.update(0,0)}});
+}
+let playing=false,token=0;
+function render(v){for(const m of models)m.set(v);app.renderer.render(app.stage);document.getElementById('value').textContent=v.toFixed(1);document.getElementById('angle').value=v;}
+window.angleReview={ready:true,render,models,canvas:app.view};
+document.getElementById('angle').oninput=e=>{playing=false;++token;render(Number(e.target.value));};
+document.getElementById('play').onclick=()=>{playing=!playing;const id=++token;if(!playing)return;const start=performance.now();const tick=now=>{if(!playing||id!==token)return;render(-30*Math.sin((now-start)/8000*Math.PI*2));requestAnimationFrame(tick);};requestAnimationFrame(tick);};
+render(0);
+})().catch(e=>{window.angleReviewError=String(e.stack||e);document.getElementById('value').textContent=window.angleReviewError});
+</script>

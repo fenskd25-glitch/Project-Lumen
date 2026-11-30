@@ -1,0 +1,10 @@
+#radio-hit{position:absolute;left:449px;top:282px;width:97px;height:62px;border:0;padding:0;background:none;clip-path:path(evenodd,"M17 8 V5 Q17 1 23 1 H69 Q74 1 74 6 V8 H83 Q89 8 93 14 L96 21 V47 Q96 53 90 57 L85 58 V61 H78 V58 H15 V61 H9 V58 Q0 57 0 49 V19 Q0 8 11 8 Z M21 8 H70 V6 Q70 4 68 4 H23 Q21 4 21 6 Z")}
+#radio-bubble{position:fixed;z-index:6;width:258px;max-width:calc(100vw - 20px);padding:15px 14px 12px;border:1px solid #eadde3;border-radius:16px;background:#fff8f2f2;color:#655060;box-shadow:0 8px 24px #3b283b33;backdrop-filter:blur(10px);font-size:12px}
+#radio-close{position:absolute;right:8px;top:4px;border:0;background:none;color:#9b8391;font-size:21px;padding:0 4px}
+#radio-title{font-size:14px;line-height:1.5;margin:0 15px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#radio-artist{color:#9b8391;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-controls{display:flex;gap:10px;justify-content:center;margin:12px 0 8px}
+.radio-controls button{border:1px solid #d8c6d2;background:#f1e5ed;color:#775869;border-radius:50%;width:33px;height:33px;font-size:14px;padding:0}
+.radio-controls button:disabled{opacity:.45;cursor:default}
+#radio-lyric{min-height:34px;line-height:1.6;text-align:center;font-size:11px;margin:4px 0 0;color:#886f7f}
+#radio-status{font-size:11px;line-height:1.5;color:#a16e75;margin:7px 0 0}

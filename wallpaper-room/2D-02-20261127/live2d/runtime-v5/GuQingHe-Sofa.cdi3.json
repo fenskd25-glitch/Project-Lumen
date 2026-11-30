@@ -1,0 +1,71 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamGaze",
+			"GroupId": "",
+			"Name": "视线：房间／你／书本"
+		},
+		{
+			"Id": "ParamBrowForm",
+			"GroupId": "",
+			"Name": "疑惑思考眉形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "温柔与轻微撇嘴"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "语音嘴部开合"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼开合"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼开合"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "头部轻倾"
+		},
+		{
+			"Id": "ParamHairR",
+			"GroupId": "",
+			"Name": "右侧发梢"
+		},
+		{
+			"Id": "ParamHairL",
+			"GroupId": "",
+			"Name": "左侧发梢"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [],
+	"Drawables": [
+		{
+			"Id": "ArtMeshLayer",
+			"Name": "BodyFaceOriginal"
+		},
+		{
+			"Id": "ArtMeshLayer2",
+			"Name": "HairLeftOriginal"
+		},
+		{
+			"Id": "ArtMeshLayer3",
+			"Name": "HairRightOriginal"
+		}
+	]
+}

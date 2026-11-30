@@ -1,0 +1,107 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamGreetingWrist",
+			"GroupId": "",
+			"Name": "招呼：手腕"
+		},
+		{
+			"Id": "ParamGreetingArm",
+			"GroupId": "",
+			"Name": "招呼：抬手"
+		},
+		{
+			"Id": "ParamSofaArmReveal",
+			"GroupId": "",
+			"Name": "手离书：柔边显露"
+		},
+		{
+			"Id": "ParamGreetingHead",
+			"GroupId": "",
+			"Name": "招呼：抬头"
+		},
+		{
+			"Id": "ParamGreetingBody",
+			"GroupId": "",
+			"Name": "招呼：身体前倾"
+		},
+		{
+			"Id": "ParamGaze",
+			"GroupId": "",
+			"Name": "视线：房间／你／书本"
+		},
+		{
+			"Id": "ParamBrowForm",
+			"GroupId": "",
+			"Name": "疑惑思考眉形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "温柔与轻微撇嘴"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "语音嘴部开合"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼开合"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼开合"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "头部轻倾"
+		},
+		{
+			"Id": "ParamHairR",
+			"GroupId": "",
+			"Name": "右侧发梢"
+		},
+		{
+			"Id": "ParamHairL",
+			"GroupId": "",
+			"Name": "左侧发梢"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "ParamSofaShoulder",
+			"GroupId": "",
+			"Name": "沙发：肩带抬落"
+		},
+		{
+			"Id": "ParamSofaUpperArm",
+			"GroupId": "",
+			"Name": "沙发：上臂外展与袖山"
+		},
+		{
+			"Id": "ParamSofaArmDepth",
+			"GroupId": "",
+			"Name": "沙发：前臂体积与转向"
+		},
+		{
+			"Id": "ParamSofaFingerOpen",
+			"GroupId": "",
+			"Name": "沙发：手指放松与渐展"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "Sofa-v02-local-repairs.psd"
+		}
+	]
+}

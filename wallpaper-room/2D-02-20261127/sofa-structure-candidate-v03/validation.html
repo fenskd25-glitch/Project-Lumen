@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>v03 固定姿势兼容性对照</title>
+<style>body{margin:0;background:#302b35;color:#eee;font:16px 'Microsoft YaHei'}header{padding:12px;background:#211d26}button{margin:0 8px;padding:6px 18px}main{display:flex;justify-content:center;gap:20px}section{text-align:center}h3{font-size:16px;font-weight:400}img{height:78vh;max-width:46vw;object-fit:contain}canvas{display:none}</style>
+<header>两份真实 MOC3 的固定姿势对照<button onclick="show('rest')">持书常态</button><button onclick="show('wave')">招呼姿势</button><button onclick="show('combination')">参数组合</button><span id="status">正在逐份渲染</span></header>
+<main><section><h3>已验收 v02（只读）</h3><img id="left"></section><section><h3>PSD2Live CMO3 → Cubism 编译</h3><img id="right"></section></main>
+<script src="/vendor/pixi.min.js"></script><script src="/vendor/live2dcubismcore.min.js"></script><script src="/vendor/cubism4.min.js"></script>
+<script>
+const errors=[],metadata=[],observations={};let values={};
+const poses={rest:{},wave:{ParamGreetingHead:.88,ParamGreetingBody:.7,ParamSofaShoulder:.62,ParamSofaUpperArm:.8,ParamGreetingArm:.94,ParamSofaArmDepth:.74,ParamGreetingWrist:.4,ParamSofaArmReveal:1}};
+poses.combination={...poses.wave,ParamEyeLOpen:.5,ParamEyeROpen:.5,ParamMouthOpenY:.65,ParamMouthForm:.7,ParamBrowForm:.4,ParamGaze:.3};
+window.show=name=>{document.getElementById('left').src='/evidence/runtime-'+name+'-0.png';document.getElementById('right').src='/evidence/runtime-'+name+'-1.png';};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function start(){
+ PIXI.live2d.Live2DModel.registerTicker(PIXI.Ticker);
+ const app=new PIXI.Application({width:540,height:720,resolution:1.5,autoDensity:true,backgroundAlpha:0,antialias:true,preserveDrawingBuffer:true});app.ticker.stop();document.body.append(app.view);
+ const urls=['/baseline/runtime/GuQingHe-Sofa-Body-v02.model3.json','/exports/native-compat/GuQingHe-Sofa-Structure-v03.model3.json'];
+ for(let index=0;index<urls.length;index++){
+  const model=await PIXI.live2d.Live2DModel.from(urls[index],{autoInteract:false,autoUpdate:false});
+  model.scale.set(720/model.height);model.position.set((540-model.width)/2,0);app.stage.addChild(model);
+  const core=model.internalModel.coreModel;model.internalModel.eyeBlink=undefined;model.internalModel.motionManager.stopAllMotions();let last={};
+  metadata.push({parameters:[...core._model.parameters.ids],drawables:core.getDrawableCount()});
+  model.internalModel.on('beforeModelUpdate',()=>{const ids=core._model.parameters.ids,defs=core._model.parameters.defaultValues;for(let i=0;i<ids.length;i++)core.setParameterValueById(ids[i],values[ids[i]]??defs[i]);last=Object.fromEntries(ids.map(id=>[id,core.getParameterValueById(id)]));});
+  for(const name of ['rest','wave','combination']){
+   values=poses[name];model.update(33);app.renderer.render(app.stage);await wait(50);model.update(33);app.renderer.render(app.stage);
+   const png=await fetch(app.view.toDataURL('image/png')).then(r=>r.blob());await fetch('/capture/runtime-'+name+'-'+index+'.png',{method:'POST',body:png});
+   (observations[name]??=[]).push({...last});
+  }
+  app.stage.removeChild(model);model.destroy();
+ }
+ await fetch('/result',{method:'POST',body:JSON.stringify({nativeLively:!!window.chrome?.webview,loaded:metadata.length,models:metadata,poses:Object.keys(poses),observations:Object.entries(observations).map(([name,applied])=>({name,applied})),errors,sequentialRendering:true})});
+ document.getElementById('status').textContent='两份模型已分别实际渲染';show('wave');
+}
+addEventListener('error',e=>errors.push(e.message));start().catch(async e=>{document.getElementById('status').textContent=e.message;await fetch('/result',{method:'POST',body:JSON.stringify({error:e.stack,errors})});});
+</script></html>

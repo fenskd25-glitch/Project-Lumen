@@ -1,0 +1,231 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "头部左右角度"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "source-group:e4b9a6e4b88ee58f8ce6898b",
+			"Name": "书与双手"
+		},
+		{
+			"Id": "source-group:e4b9a6e4b88ee58f8ce6898b2fe5b7a6e6898b20c2b720e689",
+			"Name": "左手 · 托书"
+		},
+		{
+			"Id": "source-group:e4b9a6e4b88ee58f8ce6898b2fe58fb3e6898b20c2b720e8b4",
+			"Name": "右手 · 贴页"
+		},
+		{
+			"Id": "source-group:e8a399e69186",
+			"Name": "裙摆"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b86",
+			"Name": "阅读人物细拆"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe5898de4bea7",
+			"Name": "前侧发"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe99da2e983a8",
+			"Name": "面部"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe99da2e983-2",
+			"Name": "嘴"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe99da2e983-3",
+			"Name": "左眼"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe99da2e983-4",
+			"Name": "右眼"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe5bc80e8a1ab",
+			"Name": "开衫"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe4b88ae8baab",
+			"Name": "上身"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe4b88ae8ba-2",
+			"Name": "腰间束带与蝴蝶结"
+		},
+		{
+			"Id": "source-group:e99885e8afbbe4babae789a9e7bb86e68b862fe5908ee58f91",
+			"Name": "后发"
+		}
+	],
+	"Drawables": [
+		{
+			"Id": "ArtMeshHandwearL",
+			"Name": "左手 · 掌与指"
+		},
+		{
+			"Id": "ArtMeshLayer",
+			"Name": "接触影 · 袖口与书封"
+		},
+		{
+			"Id": "ArtMeshHandwearR",
+			"Name": "右手 · 指腹"
+		},
+		{
+			"Id": "ArtMeshLayer2",
+			"Name": "接触影 · 袖口与页边"
+		},
+		{
+			"Id": "ArtMeshLayer3",
+			"Name": "摊开的书 · 含遮挡补全"
+		},
+		{
+			"Id": "ArtMeshLayer4",
+			"Name": "持书投影 · 衣料受光"
+		},
+		{
+			"Id": "ArtMeshLayer5",
+			"Name": "承重裙褶 · 双膝与垂褶"
+		},
+		{
+			"Id": "ArtMeshLayer6",
+			"Name": "发丝投影与肤色过渡"
+		},
+		{
+			"Id": "ArtMeshLayer7",
+			"Name": "小芽发夹"
+		},
+		{
+			"Id": "ArtMeshFrontHair",
+			"Name": "前发 · 刘海"
+		},
+		{
+			"Id": "ArtMeshFrontHairL",
+			"Name": "左侧发 · 编发与垂肩发束"
+		},
+		{
+			"Id": "ArtMeshFrontHairR",
+			"Name": "右侧发 · 垂肩发束"
+		},
+		{
+			"Id": "ArtMeshMouth",
+			"Name": "上唇与唇线"
+		},
+		{
+			"Id": "ArtMeshMouth2",
+			"Name": "下唇"
+		},
+		{
+			"Id": "ArtMeshEyebrowL",
+			"Name": "左眉"
+		},
+		{
+			"Id": "ArtMeshIridesL",
+			"Name": "左眼 · 上睫毛"
+		},
+		{
+			"Id": "ArtMeshIridesL2",
+			"Name": "左眼 · 上眼睑"
+		},
+		{
+			"Id": "ArtMeshIridesL3",
+			"Name": "左眼 · 下眼睑"
+		},
+		{
+			"Id": "ArtMeshIridesL4",
+			"Name": "左眼 · 瞳孔"
+		},
+		{
+			"Id": "ArtMeshIridesL5",
+			"Name": "左眼 · 虹膜"
+		},
+		{
+			"Id": "ArtMeshIridesL6",
+			"Name": "左眼 · 眼白"
+		},
+		{
+			"Id": "ArtMeshEyebrowR",
+			"Name": "右眉"
+		},
+		{
+			"Id": "ArtMeshIridesR",
+			"Name": "右眼 · 上睫毛"
+		},
+		{
+			"Id": "ArtMeshIridesR2",
+			"Name": "右眼 · 上眼睑"
+		},
+		{
+			"Id": "ArtMeshIridesR3",
+			"Name": "右眼 · 下眼睑"
+		},
+		{
+			"Id": "ArtMeshIridesR4",
+			"Name": "右眼 · 瞳孔"
+		},
+		{
+			"Id": "ArtMeshIridesR5",
+			"Name": "右眼 · 虹膜"
+		},
+		{
+			"Id": "ArtMeshIridesR6",
+			"Name": "右眼 · 眼白"
+		},
+		{
+			"Id": "ArtMeshEarsR",
+			"Name": "右耳 · 遮发处补全"
+		},
+		{
+			"Id": "ArtMeshLayer8",
+			"Name": "脸底 · 完整额头与耳"
+		},
+		{
+			"Id": "ArtMeshEarsL",
+			"Name": "左耳 · 原可见侧补全"
+		},
+		{
+			"Id": "ArtMeshHandwearL2",
+			"Name": "左袖 · 袖山至袖口"
+		},
+		{
+			"Id": "ArtMeshHandwearR2",
+			"Name": "右袖 · 袖山至袖口"
+		},
+		{
+			"Id": "ArtMeshLayerL",
+			"Name": "左前襟 · 纽扣与口袋"
+		},
+		{
+			"Id": "ArtMeshLayerR",
+			"Name": "右前襟 · 罗纹与口袋"
+		},
+		{
+			"Id": "ArtMeshLayer9",
+			"Name": "腰结投影与衣褶过渡"
+		},
+		{
+			"Id": "ArtMeshLayer10",
+			"Name": "腰结 · 结体与飘带"
+		},
+		{
+			"Id": "ArtMeshLayer11",
+			"Name": "奶白内衬 · 领口与衣身"
+		},
+		{
+			"Id": "ArtMeshNeck",
+			"Name": "颈部"
+		},
+		{
+			"Id": "ArtMeshBackHair",
+			"Name": "后发 · 发根与后部发束"
+		}
+	]
+}

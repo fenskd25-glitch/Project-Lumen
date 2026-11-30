@@ -1,0 +1,22 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "GuQingHe-v02-Source.moc3",
+		"Textures": [
+			"GuQingHe-v02-Source.2048/texture_00.png"
+		],
+		"DisplayInfo": "GuQingHe-v02-Source.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": []
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		}
+	]
+}

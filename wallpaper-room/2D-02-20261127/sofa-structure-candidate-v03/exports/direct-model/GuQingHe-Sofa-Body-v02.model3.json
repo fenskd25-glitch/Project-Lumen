@@ -1,0 +1,19 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "GuQingHe-Sofa-Body-v02.moc3",
+		"Textures": [
+			"GuQingHe-Sofa-Body-v02.4096/texture_00.png"
+		],
+		"DisplayInfo": "GuQingHe-Sofa-Body-v02.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

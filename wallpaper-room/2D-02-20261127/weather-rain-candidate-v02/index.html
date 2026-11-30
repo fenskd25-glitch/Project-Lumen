@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>禾禾 · 实时天气雨幕独立候选</title><link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="bubble.css"><link rel="stylesheet" href="radio/radio.css"><link rel="stylesheet" href="window-rain.css"><link rel="stylesheet" href="weather.css"></head>
+<body>
+ <main id="viewport" aria-label="禾禾的雨夜房间">
+  <div id="scene">
+   <img id="background" src="assets/room-backplate.png" alt="雨夜房间背景">
+   <canvas id="weather-window" aria-hidden="true"></canvas>
+   <canvas id="rain-window" aria-hidden="true"></canvas>
+   <button id="actor" aria-label="点击禾禾，打开对话"></button>
+   <img id="table" src="assets/table-front.png" alt="前景茶几">
+   <button id="book" aria-label="点击茶几上的书本，和禾禾说话"></button>
+   <button id="radio-hit" aria-label="收音机" aria-expanded="false" aria-controls="radio-bubble"></button>
+  </div>
+ </main>
+ <header hidden aria-hidden="true"><span class="signature">禾禾<span>雨夜 · 沙发阅读</span></span><span id="connection">正在连接现有对话入口…</span></header>
+ <form id="bubble" hidden aria-label="和禾禾说话">
+  <button type="button" class="close" id="close-bubble" aria-label="收起气泡">×</button>
+  <div id="reply" aria-live="polite" hidden></div>
+  <textarea id="message" rows="1" aria-label="消息" placeholder="想和禾禾说些什么…"></textarea>
+  <div class="bubble-bottom"><span id="send-status"></span><button id="send" type="submit">发送</button></div>
+ </form>
+ <aside id="radio-bubble" hidden aria-label="收音机控制">
+  <button id="radio-close" type="button" aria-label="收起收音机">×</button>
+  <h2 id="radio-title">收音机</h2><div id="radio-artist">QQ 音乐</div>
+  <div class="radio-controls"><button id="radio-play" type="button" aria-label="播放" disabled>▶</button><button id="radio-next" type="button" aria-label="下一首" disabled>▶|</button></div>
+  <p id="radio-lyric"></p><p id="radio-status" hidden></p>
+ </aside>
+ <div id="toast" role="status" hidden></div>
+ <footer hidden aria-hidden="true"><div><span id="activity">沙发 · 阅读</span><span class="detail">人物 Live2D 制作中 · 夜景设计稿</span></div><nav><button id="resume" hidden>返回阅读</button><button id="quiet-view">隐藏工具</button></nav></footer>
+ <script src="vendor/pixi.min.js"></script><script src="vendor/live2dcubismcore.min.js"></script><script src="vendor/cubism4.min.js"></script>
+ <script src="natural-blink.js"></script><script src="http://127.0.0.1:58134/speech-lipsync.js"></script><script src="actor-live2d.js"></script><script src="scene.js"></script>
+ <script src="radio/ui.js"></script>
+ <script src="window-rain.js"></script>
+<aside id="weather-info"><strong id="weather-condition">正在读取 P1 天气…</strong><div id="weather-detail"></div><small id="weather-source"></small></aside><script src="weather-map.js"></script><script src="weather-bind.js"></script></body></html>
